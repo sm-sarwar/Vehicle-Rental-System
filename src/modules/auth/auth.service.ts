@@ -54,7 +54,7 @@ const signin = async (payload: Record<string, unknown>) => {
         expiresIn: "7d",
     })
 
-    console.log(token)
+    
     return {token, user}
 
 

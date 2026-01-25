@@ -21,26 +21,40 @@ const getUsers = async (req: Request, res: Response) =>{
 }
 
 
-const updateUser = async (req: Request, res: Response) =>{
-    const { email, name, role } = req.body;
-    const { id } = req.params;
+const updateUser = async (req: Request, res: Response) => {
+  const { email, name, role } = req.body;
+  const { id } = req.params;
 
-    try {
-        const result = await userService.updateUser(name, email, role, id as string)
+  if (!email || !name || !role) {
+    return res.status(400).json({
+      success: false,
+      message: "All fields are required for PUT",
+    });
+  }
 
-        res.status (200).json({
-            success : true,
-            message : "User updated successfully",
-            data : result.rows[0]
-        })
+  try {
+    const loggedInUser = req.user;
 
-    }catch (err: any) {
-        res.status (500).json({
-            success: false,
-            message: err.message
-        })
-    }
-}
+    const result = await userService.updateUser(
+      loggedInUser,
+      id as string,
+      { email, name, role }
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "User updated successfully",
+      data: result,
+    });
+  } catch (err: any) {
+    res.status(err.statusCode || 403).json({
+      success: false,
+      message: err.message,
+    });
+  }
+};
+
+
 
 const deleteUser = async (req: Request, res: Response) =>{
     const{ id } = req.params;
