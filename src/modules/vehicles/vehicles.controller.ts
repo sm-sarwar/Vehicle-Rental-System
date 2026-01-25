@@ -76,10 +76,10 @@ const getVehiclesById = async (req: Request, res : Response) => {
 
 const updateVehicles = async (req : Request, res : Response) => {
 
-    const { vehicle_name, type } = req.body
+    const { vehicle_name, type, registration_number, daily_rent_price, availability_status } = req.body
 
     try{
-        const result = await vehicleService.updateVehicles(vehicle_name, type, req.params.vehicleId as string )
+        const result = await vehicleService.updateVehicles(vehicle_name, type, registration_number, daily_rent_price,availability_status, req.params.vehicleId as string )
 
         if(result.rows.length ===0) {
             return res.status(404).json({
