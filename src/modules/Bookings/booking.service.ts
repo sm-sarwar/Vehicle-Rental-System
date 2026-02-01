@@ -1,23 +1,23 @@
 import { pool } from "../../config/db";
 
 const addBooking = async (payload: any) => {
-    const { customer_id, vehicle_id, rent_start_date, rent_end_date } = payload;
+  const { customer_id, vehicle_id, rent_start_date, rent_end_date } = payload;
 
-    if (!customer_id || !vehicle_id || !rent_start_date || !rent_end_date) {
-        throw new Error("All fields are required");
-    }
+  if (!customer_id || !vehicle_id || !rent_start_date || !rent_end_date) {
+    throw new Error("All fields are required");
+  }
 
-    const startDate = new Date(rent_start_date);
-    const endDate = new Date(rent_end_date);
+  const startDate = new Date(rent_start_date);
+  const endDate = new Date(rent_end_date);
 
-    if (endDate <= startDate) {
-        throw new Error(
-            "End date must be after start date"
-        );
-    }
+  if (endDate <= startDate) {
+    throw new Error(
+      "End date must be after start date"
+    );
+  }
 
 
-    const vehicleRes = await pool.query(
+  const vehicleRes = await pool.query(
     `SELECT id, daily_rent_price, availability_status , vehicle_name
      FROM Vehicles 
      WHERE id = $1`,
@@ -219,7 +219,7 @@ const updateBookings = async (
 
 
 export const bookingService = {
-    addBooking,
-    getBookings,
-    updateBookings
+  addBooking,
+  getBookings,
+  updateBookings
 }
